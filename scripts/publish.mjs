@@ -93,6 +93,9 @@ if (!process.argv.includes("--local")) {
   git("commit", "-q", "-m", "Publish the site");
   // This branch only ever holds the newest copy, so it is replaced each time.
   git("config", "http.postBuffer", "209715200"); // Books are large
+  // Learn what is online already, so that only new files are sent. Without it, everything is sent.
+  git("config", "pack.window", "0"); // Never compares with old files, which are not on this computer
+  try { git("fetch", "-q", "--depth", "1", "--filter=blob:none", repository, "gh-pages"); } catch { console.log("Could not compare with the live copy, so all files are sent."); }
   git("push", "--force", repository, "gh-pages");
   console.log(`Sent. It appears at ${address} after a minute or two.`);
 }
