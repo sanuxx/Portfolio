@@ -1,0 +1,2 @@
+/* Messages are read-only, but still need to be easy to read. */
+:is(input, textarea):disabled { color: var(--theme-elevation-800) !important; -webkit-text-fill-color: currentColor; opacity: 1; }

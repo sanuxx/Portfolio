@@ -1,0 +1,17 @@
+{
+  "name": "illustrations",
+  "private": true,
+  "type": "module",
+  "description": "Renders the project illustrations. Not part of the website.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "oidn-webgpu": "^0.7.1",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0",
+    "three-gpu-pathtracer": "0.0.31",
+    "three-mesh-bvh": "0.10.1"
+  }
+}

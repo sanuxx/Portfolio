@@ -1,0 +1,21 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.env*
+!.env.development
+
+# The content database
+/data/
+
+# Originals that must never be published
+/private/
+
+# The copy for GitHub Pages, made by "npm run publish:pages"
+/.static/
+
+# Planning notes, kept private
+/SITE_PLAN.md
+/LEARNING_STUDIO_PLAN.md
+/tools/illustrations/draft/
