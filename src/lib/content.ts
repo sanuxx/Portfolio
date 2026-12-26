@@ -92,7 +92,7 @@ const download = (file?: number | File | null): Download | null => {
 
 export const getBooks = cache(async (): Promise<Book[]> => {
   const { docs } = await (await cms()).find({ collection: "books", ...shown });
-  return docs.map((b) => ({ slug: b.slug, title: b.title, subtitle: b.subtitle || null, about: b.about, cover: b.cover, withAI: Boolean(b.withAI), readable: !filesOnly && Boolean(b.pdf && typeof b.pdf === "object") }));
+  return docs.map((b) => ({ slug: b.slug, title: b.title, subtitle: b.subtitle || null, about: b.about, cover: b.cover, withAI: Boolean(b.withAI), readable: Boolean(b.pdf && typeof b.pdf === "object") }));
 });
 
 export const getResearch = cache(async (): Promise<Paper[]> => {

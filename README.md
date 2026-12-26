@@ -89,7 +89,7 @@ The Work page draws six of its eight objects live, from `src/live`. CRM and task
 
 `npm run publish:pages` builds a copy of the site from what is in your admin now, and sends it to the `gh-pages` branch. It appears at https://sanuxx.github.io/Portfolio after a minute or two. Add `-- --local` to only build it, in `.static/out`.
 
-GitHub Pages can only serve files. The copy has no admin, no forms and no book reader, because the pages of a book could be downloaded there. It is a first home: the full site needs a server that runs Node.js. `src/lib/hosting.ts` says which of the two is being built. Run the command again after every change in the admin.
+GitHub Pages can only serve files. The copy has no admin and no forms. Visible books can be read there in full. Their pages are scrambled, but without a server nothing stops a determined person from collecting them. Hide a book in the admin to keep it off. The PDFs are never published. It is a first home: the full site needs a server that runs Node.js. `src/lib/hosting.ts` says which of the two is being built. Run the command again after every change in the admin.
 
 ## The admin screen
 

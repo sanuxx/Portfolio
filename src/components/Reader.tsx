@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { BookInfo } from "@/lib/bookPages";
+import { pageOf } from "@/lib/hosting";
 import { mask } from "@/lib/pageMask";
 import { openBook, type OpenBook } from "@/lib/pageTurn";
 
@@ -50,7 +51,7 @@ export function Reader({ slug, title, pages, ratio, chapters }: { slug: string; 
     const leave = new AbortController();
     let last = 0;
     const load = async (n: number) => {
-      const answer = await fetch(`/books/${slug}/pages/${n}`, { signal: leave.signal });
+      const answer = await fetch(pageOf(slug, n), { signal: leave.signal });
       if (!answer.ok) {
         setProblem(answer.status === 429 ? "You are leafing very fast. Take a short break, and the pages come back in a few minutes." : "This page did not load. Please turn back and try again.");
         throw new Error(`Page ${n}: ${answer.status}`);

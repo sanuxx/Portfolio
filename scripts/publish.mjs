@@ -1,9 +1,12 @@
 /** Makes a copy of the site that only needs a file server, for GitHub Pages, and sends it to the gh-pages branch.
- *  GitHub Pages cannot run a server, so the copy has no admin, no forms and no book reader.
+ *  GitHub Pages cannot run a server, so the copy has no admin and no forms.
+ *  Books can be read there, but nothing limits how fast their pages are collected. The PDFs are never published.
  *  "npm run publish:pages" builds and sends. Add "-- --local" to build only. */
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { mask } from "../src/lib/pageMask.ts";
 
 const root = path.resolve(import.meta.dirname, ".."), work = path.join(root, ".static"), out = path.join(work, "out");
 process.chdir(root);
@@ -12,12 +15,25 @@ if (existsSync(".env")) process.loadEnvFile(".env");
 const repository = "https://github.com/sanuxx/Portfolio.git", base = "/Portfolio", address = "https://sanuxx.github.io/Portfolio";
 const database = path.resolve((process.env.DATABASE_URL || "file:./data/portfolio.db").replace(/^file:/, ""));
 
+const files = path.resolve(process.env.FILES_DIR || "data/files");
+
+// Every page of every visible book must have been drawn before.
+const db = new DatabaseSync(database, { readOnly: true });
+const books = db.prepare("select b.slug, b.title, f.id, f.updated_at as at from books b join files f on f.id = b.pdf_id where b.visible = 1").all().map((b) => {
+  const folder = path.join(path.dirname(files), "book-pages", `${b.id}-${Date.parse(b.at)}`), info = path.join(folder, "info.json");
+  const pages = existsSync(info) ? JSON.parse(readFileSync(info, "utf8")).pages : 0;
+  const missing = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => !existsSync(path.join(folder, `${n}.webp`)));
+  if (!pages || missing.length || !existsSync(path.join(folder, "cover.webp"))) throw new Error(`"${b.title}" is not ready. Open it on your own site and turn to these pages first: ${missing.join(", ") || "all"}.`);
+  return { slug: b.slug, folder, pages };
+});
+db.close();
+
 rmSync(work, { recursive: true, force: true });
 for (const name of ["src", "public", "package.json", "tsconfig.json", "postcss.config.mjs"]) cpSync(name, path.join(work, name), { recursive: true });
 
 // Everything that needs a server
 const site = path.join(work, "src/app/(site)");
-for (const gone of [path.join(work, "src/app/(payload)"), path.join(work, "src/instrumentation.ts"), path.join(site, "books/[slug]"), path.join(site, "files"), path.join(site, "[...missing]")]) rmSync(gone, { recursive: true });
+for (const gone of [path.join(work, "src/app/(payload)"), path.join(work, "src/instrumentation.ts"), path.join(site, "books/[slug]/cover"), path.join(site, "books/[slug]/pages"), path.join(site, "files"), path.join(site, "[...missing]")]) rmSync(gone, { recursive: true });
 // One layout is left, so it moves to the top. The "not found" page needs that.
 cpSync(site, path.join(work, "src/app"), { recursive: true });
 rmSync(site, { recursive: true });
@@ -36,7 +52,7 @@ writeFileSync(path.join(work, "next.config.ts"), `export default {
   turbopack: { root: ${JSON.stringify(root)} },
 };\n`);
 
-const env = { ...process.env, NODE_ENV: "production", DATABASE_URL: `file:${database.replaceAll("\\", "/")}`, SITE_URL: address, NEXT_PUBLIC_BASE: base, NEXT_PUBLIC_FILES_ONLY: "1", NEXT_PUBLIC_PREVIEW: "" };
+const env = { ...process.env, NODE_ENV: "production", FILES_DIR: files, DATABASE_URL: `file:${database.replaceAll("\\", "/")}`, SITE_URL: address, NEXT_PUBLIC_BASE: base, NEXT_PUBLIC_FILES_ONLY: "1", NEXT_PUBLIC_PREVIEW: "" };
 const build = spawnSync(process.execPath, [path.join(root, "node_modules/next/dist/bin/next"), "build"], { cwd: work, env, stdio: "inherit" });
 if (build.status) process.exit(build.status);
 
@@ -47,6 +63,13 @@ for (const folder of readdirSync(out, { recursive: true, withFileTypes: true }).
     if (part.isFile()) renameSync(path.join(part.parentPath, part.name), `${full}.${path.relative(full, path.join(part.parentPath, part.name)).split(path.sep).join(".")}`);
   }
   rmSync(full, { recursive: true });
+}
+
+for (const { slug, folder, pages } of books) {
+  const to = path.join(out, "books", slug);
+  mkdirSync(path.join(to, "pages"), { recursive: true });
+  cpSync(path.join(folder, "cover.webp"), path.join(to, "cover.webp"));
+  for (let n = 1; n <= pages; n++) writeFileSync(path.join(to, "pages", `${n}.bin`), mask(new Uint8Array(readFileSync(path.join(folder, `${n}.webp`))), n));
 }
 
 // Nothing private may leave this computer.
@@ -69,6 +92,7 @@ if (!process.argv.includes("--local")) {
   git("add", "-A");
   git("commit", "-q", "-m", "Publish the site");
   // This branch only ever holds the newest copy, so it is replaced each time.
+  git("config", "http.postBuffer", "209715200"); // Books are large
   git("push", "--force", repository, "gh-pages");
   console.log(`Sent. It appears at ${address} after a minute or two.`);
 }

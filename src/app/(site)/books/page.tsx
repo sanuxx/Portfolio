@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NextPage } from "@/components/NextPage";
 import type { Cover } from "@/content/library";
 import { getBooks, getProfile } from "@/lib/content";
+import { coverOf } from "@/lib/hosting";
 
 const intro = "Thoughts of mine, worked out together with my AI agents and turned into books you can read here.";
 
@@ -19,7 +20,7 @@ export default async function BooksPage() {
       <ul className="shelf">
         {books.map((b) => (
           <li key={b.slug} id={b.slug}>
-            <Volume cover={b.cover} title={b.title} author={name} picture={b.readable ? `/books/${b.slug}/cover` : undefined} />
+            <Volume cover={b.cover} title={b.title} author={name} picture={b.readable ? coverOf(b.slug) : undefined} />
             <div className="volume-text">
               <h2>{b.title}</h2>
               {b.subtitle && <p className="volume-subtitle">{b.subtitle}</p>}
