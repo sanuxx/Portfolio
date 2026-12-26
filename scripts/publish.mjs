@@ -2,7 +2,7 @@
  *  GitHub Pages cannot run a server, so the copy has no admin, no forms and no book reader.
  *  "npm run publish:pages" builds and sends. Add "-- --local" to build only. */
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, ".."), work = path.join(root, ".static"), out = path.join(work, "out");
@@ -18,6 +18,9 @@ for (const name of ["src", "public", "package.json", "tsconfig.json", "postcss.c
 // Everything that needs a server
 const site = path.join(work, "src/app/(site)");
 for (const gone of [path.join(work, "src/app/(payload)"), path.join(work, "src/instrumentation.ts"), path.join(site, "books/[slug]"), path.join(site, "files"), path.join(site, "[...missing]")]) rmSync(gone, { recursive: true });
+// One layout is left, so it moves to the top. The "not found" page needs that.
+cpSync(site, path.join(work, "src/app"), { recursive: true });
+rmSync(site, { recursive: true });
 writeFileSync(path.join(work, "src/lib/contact.ts"), `export type ContactState = { sent?: { name: string; phone: string }; error?: string; fields?: Partial<Record<"name" | "phone" | "message", string>>; values?: Record<"name" | "phone" | "message", string>; topic?: string };\nexport const sendMessage = async (state: ContactState) => state;\n`);
 writeFileSync(path.join(work, "src/lib/stars.ts"), `export type StarState = { sent?: boolean; error?: string; values?: { question: string; name: string } };\nexport const sendStar = async (state: StarState) => state;\n`);
 const fixed = (file) => {
@@ -36,6 +39,15 @@ writeFileSync(path.join(work, "next.config.ts"), `export default {
 const env = { ...process.env, NODE_ENV: "production", DATABASE_URL: `file:${database.replaceAll("\\", "/")}`, SITE_URL: address, NEXT_PUBLIC_BASE: base, NEXT_PUBLIC_FILES_ONLY: "1", NEXT_PUBLIC_PREVIEW: "" };
 const build = spawnSync(process.execPath, [path.join(root, "node_modules/next/dist/bin/next"), "build"], { cwd: work, env, stdio: "inherit" });
 if (build.status) process.exit(build.status);
+
+// On Windows, Next.js puts the parts of a page in folders, where the browser asks for one name with dots.
+for (const folder of readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isDirectory() && f.name.startsWith("__next."))) {
+  const full = path.join(folder.parentPath, folder.name);
+  for (const part of readdirSync(full, { recursive: true, withFileTypes: true })) {
+    if (part.isFile()) renameSync(path.join(part.parentPath, part.name), `${full}.${path.relative(full, path.join(part.parentPath, part.name)).split(path.sep).join(".")}`);
+  }
+  rmSync(full, { recursive: true });
+}
 
 // Nothing private may leave this computer.
 const secret = process.env.PAYLOAD_SECRET;

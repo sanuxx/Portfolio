@@ -1,3 +1,4 @@
+import { asset } from "./hosting";
 import * as THREE from "three";
 import { createCosmos, moments } from "./cosmos";
 import { clamp, hold, ramp } from "./ease";
@@ -16,7 +17,7 @@ export async function startGrowing(section: HTMLElement, stage: HTMLElement, can
 
   const loader = new THREE.TextureLoader();
   const load = async (name: string, colour: boolean, repeat = true) => {
-    const map = await loader.loadAsync(`/${name}.webp`);
+    const map = await loader.loadAsync(asset(`/${name}.webp`));
     if (colour) map.colorSpace = THREE.SRGBColorSpace;
     if (repeat) map.wrapS = map.wrapT = THREE.RepeatWrapping;
     map.anisotropy = 4;
