@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import { Idea } from "@/components/Idea";
+import { films } from "@/content/films";
 import { getLessons, getProfile } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,6 +26,7 @@ export default async function IdeaPage({ params }: Props) {
   return (
     <main id="main" className="night">
       <Idea key={slug} idea={at(index)} before={at(index - 1)} next={at(index + 1)} place={`Idea ${index + 1} of ${ideas.length}`} />
+      {films.filter((f) => f.idea === slug).map((f) => <FilmPlayer key={f.id} film={f} />)}
     </main>
   );
 }

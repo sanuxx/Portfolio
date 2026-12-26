@@ -83,7 +83,7 @@ export function Idea({ idea, before, next, place, today = false }: { idea: Lesso
   useEffect(() => {
     if (today || alone) return;
     const key = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, select, video")) return;
       if (e.key === "ArrowRight") router.push(`/learn/${next.slug}`);
       if (e.key === "ArrowLeft") router.push(`/learn/${before.slug}`);
     };

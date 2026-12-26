@@ -8,7 +8,7 @@ The site has six main pages, a page for each project and lesson, a privacy page 
 | `/work` | The projects as one moving picture, the process example and the Lab |
 | `/life` | Hobbies, and what you do when you are doing nothing |
 | `/books` | Your books, to read on the site |
-| `/learn` | The learning center: one-minute ideas to play with |
+| `/learn` | The learning center: one-minute ideas to play with, and the films of "Show the Working" (`src/content/films.ts`, `public/films`) |
 | `/research` | Research and Innovation: your research, open questions, new ideas, and a form for people who want to join in |
 
 ## Run it
