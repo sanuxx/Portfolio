@@ -6,6 +6,12 @@ import { asset } from "@/lib/hosting";
 
 const phone = "(max-width: 639px)"; // The same width as .film-screen in globals.css
 
+// Autoplay would wait for most of the film on a slow connection. This starts with the first seconds.
+const start = (video: HTMLVideoElement | null) => {
+  video?.focus({ preventScroll: true });
+  video?.play().catch(() => {}); // The controls are there if the browser says no
+};
+
 /** One film of "Show the Working". Nothing of it is loaded before somebody presses play. Phones get the tall one. */
 export function FilmPlayer({ film, tryIt = false }: { film: Film; tryIt?: boolean }) {
   const [shape, setShape] = useState<"tall" | "wide" | null>(null);
@@ -19,7 +25,7 @@ export function FilmPlayer({ film, tryIt = false }: { film: Film; tryIt?: boolea
       </div>
       <div className="film-screen" data-shape={shape ?? undefined}>
         {shape ? (
-          <video src={file(`${shape}.mp4`)} poster={file(`${shape}.webp`)} aria-label={film.title} controls autoPlay playsInline ref={(v) => v?.focus({ preventScroll: true })} />
+          <video src={file(`${shape}.mp4`)} poster={file(`${shape}.webp`)} aria-label={film.title} controls playsInline ref={start} />
         ) : (
           <button type="button" onClick={() => setShape(matchMedia(phone).matches ? "tall" : "wide")} data-cursor>
             <picture>
