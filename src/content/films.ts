@@ -11,7 +11,25 @@ export type Film = {
   words: string[];
 };
 
+/** The newest first */
 export const films: Film[] = [
+  {
+    id: "002",
+    title: "Ten million rows, a few pages",
+    about: "How does a database find one customer among ten million? And what does the shortcut cost?",
+    seconds: 60,
+    idea: "halve-it",
+    words: [
+      "One customer. Ten million rows. How much must a database read to find them?",
+      "Without an index, there is only one way. Read every row, and check each one. Even after a match, it keeps going. There could be another.",
+      "An index is a copy of one column, kept in order, and stored in pages.",
+      "The first page leads to about a hundred others. Each of those leads to hundreds more. So three steps reach one number in ten million. And three more pages bring back the row.",
+      "Same question, same answer. Six pages, instead of ninety thousand.",
+      "But nothing is free. Every new row goes into the table, and into every index too.",
+      "So index the questions you really ask.",
+      "Every new row pays for every index.",
+    ],
+  },
   {
     id: "001",
     title: "It never looked it up",
