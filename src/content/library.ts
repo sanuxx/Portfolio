@@ -19,6 +19,7 @@ export const lessonVisuals = [
   { value: "bottleneck", label: "Bottleneck: work waits at the narrowest part" },
   { value: "rootcause", label: "Root cause: following a crack to its source" },
   { value: "nextword", label: "Next word: likely is not the same as true" },
+  { value: "retry", label: "Trying again: a crowd that comes back together" },
 ] as const;
 export type LessonVisual = (typeof lessonVisuals)[number]["value"];
 

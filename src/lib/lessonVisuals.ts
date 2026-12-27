@@ -1,6 +1,7 @@
 import type { LessonVisual } from "@/content/library";
 import { clamp, ramp } from "./ease";
 import { randomFrom } from "./random";
+import { BREAKS, PHONES, type Retries, retry as tryAgain, SHOWN, SLOT } from "./retries";
 import type { Frame } from "./useCanvas";
 
 /** step is the current stage, 0 to 3, and s the seconds since it began. at is how deep, or which question, when the visitor decides. */
@@ -429,4 +430,50 @@ const nextword: Draw = ({ c, w, h, step, s, t, font, still }) => {
   c.globalAlpha = 1;
 };
 
-export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword };
+/** Every phone as a dot, and below them how many call in each moment. t is the time in the story. */
+export const crowd = ({ c, w, h, font }: Pick<Frame, "c" | "w" | "h"> & { font: string }, run: Retries | undefined, t: number) => {
+  const size = clamp(w / 640) * 6 + 13, across = 50, rows = PHONES / across;
+  const left = w * 0.06, wide = w * 0.88, top = h * 0.17, gap = wide / across, tall = (h * 0.42) / rows, r = Math.min(gap, tall) * 0.36;
+  let served = 0;
+  for (let i = 0; i < PHONES; i++) {
+    const last = run?.calls[i].findLast((l) => l.at <= t), x = left + ((i % across) + 0.5) * gap, y = top + (Math.floor(i / across) + 0.5) * tall;
+    if (last?.ok) served++;
+    // A refused phone lights up for a moment, and then waits.
+    const flash = last && !last.ok ? 1 - clamp((t - last.at) / 0.45) : 0;
+    c.globalAlpha = last?.ok ? 1 : 0.4 + flash * 0.6;
+    dot(c, x, y, r * (1 + flash * 0.25), last?.ok ? LIME : flash ? APRICOT : LAVENDER);
+  }
+  c.globalAlpha = 1;
+  const isDown = !run || run.down.some(([a, b]) => t >= a && t < b);
+  write(c, `${served.toLocaleString("en")} of ${PHONES.toLocaleString("en")} answered`, left, h * 0.08, size + 3, font, served === PHONES ? LIME : WHITE, "left");
+  write(c, isDown ? "Service down" : "Service up", left + wide, h * 0.08, size + 1, font, isDown ? APRICOT : LIME, "right");
+
+  const floor = h * 0.9, high = h * 0.22, X = (s: number) => left + (s / SHOWN) * wide, limit = floor - (BREAKS / PHONES) * high;
+  for (const [a, b] of run?.down ?? []) {
+    if (a >= t) continue;
+    c.fillStyle = `${APRICOT}26`;
+    c.fillRect(X(a), floor - high, X(Math.min(b, t, SHOWN)) - X(a), high);
+  }
+  run?.slots.forEach(({ called, answered }, i) => {
+    if (!called || i * SLOT > t) return;
+    const up = (n: number) => (n / PHONES) * high, bar = Math.max(1.5, (wide / run.slots.length) * 0.8);
+    c.fillStyle = APRICOT;
+    c.fillRect(X(i * SLOT), floor - up(called), bar, up(called));
+    c.fillStyle = LIME;
+    c.fillRect(X(i * SLOT), floor - up(answered), bar, up(answered));
+  });
+  line(c, [[left, limit], [left + wide, limit]], "#ffffff66", 1, [4, 5]);
+  line(c, [[left, floor], [left + wide, floor]], "#ffffff40", 1.5);
+  write(c, "dashed line: too many calls at once", left, h * 0.95, size - 1, font, GREY, "left");
+  write(c, `${Math.min(t, SHOWN).toFixed(0)} s`, left + wide, h * 0.95, size - 1, font, GREY, "right");
+};
+
+const retry = (() => {
+  const runs: Partial<Record<number, Retries>> = {};
+  return (({ step, s, ...f }) => {
+    if (step) runs[step] ??= tryAgain((["fixed", "longer", "random"] as const)[step - 1], 3);
+    crowd(f, runs[step], s * 4.6);
+  }) satisfies Draw as Draw;
+})();
+
+export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry };

@@ -200,6 +200,16 @@ export const defaults = {
       takeaway: "DNS is the phone book of the internet: it turns names into numbers.",
       tryIt: "Think of a friend's phone number. You probably know only the name, because your contacts list remembers the number. DNS does that for websites.",
       visible: true
+    },
+    {
+      title: "Trying again can make it worse",
+      slug: "trying-again",
+      group: "computers",
+      summary: "A service stops for a moment, and everyone comes back at once. Choose how they wait.",
+      visual: "retry",
+      takeaway: "Wait a little longer each time, and not at the same moment as everyone else.",
+      tryIt: "When a page will not load, don’t press refresh again and again. Wait a little, then a little longer. Thousands of other people may be pressing it too.",
+      visible: true
     }
   ],
   areas: {

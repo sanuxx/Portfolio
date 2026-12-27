@@ -7,12 +7,18 @@ import { type Play, plays } from "@/lib/ideas";
 import { markSeen } from "@/lib/seen";
 import { useCanvas } from "@/lib/useCanvas";
 
-function Picture({ play, turn }: { play: Play; turn: number }) {
+function Picture({ play, turn, onSay }: { play: Play; turn: number; onSay: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const font = useRef("");
+  const said = useRef(play.say);
   const redraw = useCanvas(ref, (f) => {
     font.current ||= getComputedStyle(document.body).fontFamily;
     play.draw({ ...f, font: font.current });
+    // Some pictures reach their point a while after the press.
+    if (said.current !== play.say) {
+      said.current = play.say;
+      onSay();
+    }
   });
   // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new turn needs a new still picture
   useEffect(redraw, [turn]);
@@ -23,6 +29,7 @@ function Picture({ play, turn }: { play: Play; turn: number }) {
 function Game({ make, onDone }: { make: () => Play; onDone: (done: boolean) => void }) {
   const [play] = useState(make);
   const [turn, next] = useReducer((n: number) => n + 1, 0);
+  const [, refresh] = useReducer((n: number) => n + 1, 0);
   const controls = useRef<HTMLDivElement>(null);
   const act = (move: () => void) => {
     move();
@@ -40,7 +47,7 @@ function Game({ make, onDone }: { make: () => Play; onDone: (done: boolean) => v
   return (
     <>
       <div className="idea-picture" data-tap={(play.tap && !play.done) || undefined} onClick={play.tap ? (e) => tap(e as unknown as PointerEvent<HTMLDivElement>) : undefined}>
-        <Picture play={play} turn={turn} />
+        <Picture play={play} turn={turn} onSay={() => { refresh(); onDone(play.done); }} />
       </div>
       <div ref={controls} className="idea-controls">
         <p role="status">{play.say}</p>

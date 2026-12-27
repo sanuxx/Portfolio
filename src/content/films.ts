@@ -14,6 +14,22 @@ export type Film = {
 /** The newest first */
 export const films: Film[] = [
   {
+    id: "003",
+    title: "The retry that took it down",
+    about: "A service fails for two seconds. Why does the trouble last forty-five? Watch a thousand clients try again.",
+    seconds: 55,
+    idea: "trying-again",
+    words: [
+      "The service failed for two seconds. The retries made it last forty-five.",
+      "A thousand clients failed together, so they all try again together. The moment it stands up, they knock it over.",
+      "So wait longer each time. One second, then two, then four. Fewer waves. But they still arrive together.",
+      "Now let every client wait a random time. The wave becomes a stream, and the service stays up.",
+      "One more trap. Sometimes the payment worked, and only the answer was lost. Try again, and you pay twice.",
+      "So give each request its own name. The same name twice counts once.",
+      "A good retry is patient, random, and safe to repeat.",
+    ],
+  },
+  {
     id: "002",
     title: "Ten million rows, a few pages",
     about: "How does a database find one customer among ten million? And what does the shortcut cost?",

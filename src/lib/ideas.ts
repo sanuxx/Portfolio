@@ -1,11 +1,12 @@
 import type { LessonVisual } from "@/content/library";
 import { clamp, ramp } from "./ease";
-import { APRICOT, asks, dot, GREY, LAVENDER, lessonDrawings, LIME, line, mix, pipe, WHITE, write } from "./lessonVisuals";
+import { APRICOT, asks, crowd, dot, GREY, LAVENDER, lessonDrawings, LIME, line, mix, pipe, WHITE, write } from "./lessonVisuals";
+import { type Retries, retry as tryAgain, type Rule, SHOWN } from "./retries";
 import type { Frame } from "./useCanvas";
 
 /** One idea that answers to the visitor. The page shows its words and buttons, and draws it many times a second. */
 export type Play = {
-  /** What is happening, or what to do next. Also what a screen reader says. */
+  /** What is happening, or what to do next. Also what a screen reader says. It can change while the picture moves. */
   say: string;
   buttons: { label: string; press: () => void }[];
   sliders?: { label: string; min: number; max: number; value: number; set: (value: number) => void }[];
@@ -288,4 +289,33 @@ const address = (): Play => {
   };
 };
 
-export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword };
+const retry = (): Play => {
+  const FASTER = 2.5, clock = stopwatch();
+  let rule: Rule | undefined, run: Retries | undefined, t = 0, spread = false;
+  const choose = (to: Rule) => () => {
+    rule = to;
+    run = tryAgain(to, Math.floor(Math.random() * 1e9));
+    t = 0;
+    clock.restart();
+  };
+  const over = () => Boolean(run) && t >= (run!.end ?? SHOWN);
+  return {
+    get say() {
+      if (!run) return "1,000 phones lost the same service. It will be back in two seconds. How should they try again?";
+      if (!over()) return { fixed: "Everyone tries again every second, at the same moment.", longer: "Everyone waits one second, then two, then four, then eight.", random: "Everyone waits longer each time, but each phone picks its own moment." }[rule!];
+      if (run.end) return `Everyone has an answer after ${Math.round(run.end)} seconds. The same phones, only spread out.`;
+      return `After ${SHOWN} seconds, ${run.served ? `only ${run.served} have` : "nobody has"} an answer. ${rule === "fixed" ? "Each time it stands up, they knock it over." : "Fewer waves, but they still arrive together."}`;
+    },
+    buttons: [{ label: "Every second", press: choose("fixed") }, { label: "Longer each time", press: choose("longer") }, { label: "Longer and random", press: choose("random") }],
+    get done() {
+      return (spread ||= rule === "random" && over());
+    },
+    draw(f) {
+      const s = clock.tick(f);
+      t = run ? Math.min(SHOWN, s * FASTER) : 0;
+      crowd(f, run, t);
+    },
+  };
+};
+
+export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry };
