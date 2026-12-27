@@ -20,6 +20,7 @@ export const lessonVisuals = [
   { value: "rootcause", label: "Root cause: following a crack to its source" },
   { value: "nextword", label: "Next word: likely is not the same as true" },
   { value: "retry", label: "Trying again: a crowd that comes back together" },
+  { value: "match", label: "What to build: a question and the thing that answers it" },
 ] as const;
 export type LessonVisual = (typeof lessonVisuals)[number]["value"];
 

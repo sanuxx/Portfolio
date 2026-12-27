@@ -1,4 +1,5 @@
 import type { LessonVisual } from "@/content/library";
+import { match as matchUp } from "./builds";
 import { clamp, ramp } from "./ease";
 import { randomFrom } from "./random";
 import { BREAKS, PHONES, type Retries, retry as tryAgain, SHOWN, SLOT } from "./retries";
@@ -476,4 +477,10 @@ const retry = (() => {
   }) satisfies Draw as Draw;
 })();
 
-export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry };
+/** One story, and then each story with the build that answers it */
+const match: Draw = ({ step, s, ...f }) => {
+  const story = Math.max(0, step - 1);
+  matchUp(f, { story, before: Math.max(0, story - 1), build: step ? story : undefined, found: step, s });
+};
+
+export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match };

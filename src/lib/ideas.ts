@@ -1,4 +1,5 @@
 import type { LessonVisual } from "@/content/library";
+import { builds, match as matchUp, stories } from "./builds";
 import { clamp, ramp } from "./ease";
 import { APRICOT, asks, crowd, dot, GREY, LAVENDER, lessonDrawings, LIME, line, mix, pipe, WHITE, write } from "./lessonVisuals";
 import { type Retries, retry as tryAgain, type Rule, SHOWN } from "./retries";
@@ -318,4 +319,40 @@ const retry = (): Play => {
   };
 };
 
-export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry };
+const match = (): Play => {
+  const clock = stopwatch();
+  let story = 0, before = 0, build: number | undefined, tries = 0, tried: number[] = [];
+  const right = () => build === stories[story].answer;
+  const all = () => right() && story === stories.length - 1;
+  const choose = (to: number) => () => {
+    build = to;
+    before = story;
+    tried = [...tried, to];
+    tries++;
+    clock.restart();
+  };
+  const onward = () => {
+    before = story++;
+    build = undefined;
+    tried = [];
+    clock.restart();
+  };
+  return {
+    get say() {
+      return build === undefined ? stories[story].ask : stories[story].says[build];
+    },
+    get buttons() {
+      if (all()) return [];
+      if (right()) return [{ label: "Next story", press: onward }];
+      return builds.flatMap((b, i) => (tried.includes(i) ? [] : [{ label: b.button, press: choose(i) }]));
+    },
+    get done() {
+      return all();
+    },
+    draw(f) {
+      matchUp(f, { story, before, build, found: story + (right() ? 1 : 0), tries, s: clock.tick(f) });
+    },
+  };
+};
+
+export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match };

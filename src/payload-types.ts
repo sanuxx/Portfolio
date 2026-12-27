@@ -344,7 +344,9 @@ export interface Lesson {
   /**
    * One that visitors can play with. Leave empty to use your own picture or video.
    */
-  visual?: ('descent' | 'retrieval' | 'halving' | 'address' | 'bottleneck' | 'rootcause' | 'nextword' | 'retry') | null;
+  visual?:
+    | ('descent' | 'retrieval' | 'halving' | 'address' | 'bottleneck' | 'rootcause' | 'nextword' | 'retry' | 'match')
+    | null;
   /**
    * Optional. Shown instead of the built-in animation.
    */

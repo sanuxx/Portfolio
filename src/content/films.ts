@@ -14,6 +14,22 @@ export type Film = {
 /** The newest first */
 export const films: Film[] = [
   {
+    id: "004",
+    title: "Three questions, three builds",
+    about: "Say you want a field to ask for water. What do you build first? That depends on what you don’t know.",
+    seconds: 57,
+    idea: "what-to-build-first",
+    words: [
+      "They built it beautifully. It answered the wrong question.",
+      "Say you want a field to ask for water. What do you build first? That depends on what you don’t know.",
+      "Can it work at all? Then build a proof of concept. One pot of soil and a few wires. Ugly is fine.",
+      "Will people understand it? Then build a prototype. It can be cardboard, with nothing inside. Show a number, and they stop to think. Show two words, and they know what to do.",
+      "Will anyone really use it? Then release a minimum viable product. Small, but real. One field, one farmer, one message.",
+      "These are not three steps to climb. They are three different questions.",
+      "Build the smallest thing that can answer yours.",
+    ],
+  },
+  {
     id: "003",
     title: "The retry that took it down",
     about: "A service fails for two seconds. Why does the trouble last forty-five? Watch a thousand clients try again.",

@@ -210,6 +210,16 @@ export const defaults = {
       takeaway: "Wait a little longer each time, and not at the same moment as everyone else.",
       tryIt: "When a page will not load, don’t press refresh again and again. Wait a little, then a little longer. Thousands of other people may be pressing it too.",
       visible: true
+    },
+    {
+      title: "What should you build first?",
+      slug: "what-to-build-first",
+      group: "work",
+      summary: "It depends on what you don’t know yet. Read three short stories, and choose.",
+      visual: "match",
+      takeaway: "Build the smallest thing that can answer your question.",
+      tryIt: "Take an idea you have been carrying around. Write down the one thing you are least sure about. Then look for the smallest way to find out this week.",
+      visible: true
     }
   ],
   areas: {
