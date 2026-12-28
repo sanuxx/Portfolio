@@ -22,6 +22,7 @@ export const lessonVisuals = [
   { value: "retry", label: "Trying again: a crowd that comes back together" },
   { value: "match", label: "What to build: a question and the thing that answers it" },
   { value: "tower", label: "Which guess first: a tower that can fall" },
+  { value: "shop", label: "How busy: a queue that suddenly grows" },
 ] as const;
 export type LessonVisual = (typeof lessonVisuals)[number]["value"];
 

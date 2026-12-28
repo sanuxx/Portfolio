@@ -230,6 +230,16 @@ export const defaults = {
       takeaway: "Start with the guess that holds up the most, and that you are least sure about.",
       tryIt: "Write down five things that must be true for your idea to work. Put a star next to the one that would end it. Test that one this week.",
       visible: true
+    },
+    {
+      title: "How busy is too busy?",
+      slug: "how-busy",
+      group: "computers",
+      summary: "A tea shop and a web server have the same problem. Let people in, and watch the queue.",
+      visual: "shop",
+      takeaway: "Nearly full is already slow. Leave some room.",
+      tryIt: "Look at your plan for tomorrow. If every hour is full, one late thing makes everything after it late. Leave one hour empty.",
+      visible: true
     }
   ],
   areas: {

@@ -14,6 +14,22 @@ export type Film = {
 /** The newest first */
 export const films: Film[] = [
   {
+    id: "007",
+    title: "The queue you cannot see",
+    about: "A server that is busy 95 percent of the time sounds efficient. So why is everyone waiting?",
+    seconds: 60,
+    idea: "how-busy",
+    words: [
+      "This server is busy 95 percent of the time. That sounds efficient. It is also why you are waiting.",
+      "Think of a tea shop with one person serving. Each cup takes about a minute.",
+      "If people came evenly, nobody would wait. But they come in bunches. And a quiet minute cannot be saved for later.",
+      "Half busy, the average wait is one minute. At 80 percent, four minutes. At 90 percent, nine. At 95, nineteen.",
+      "Now open a second counter, for the same customers. The average wait falls to 17 seconds.",
+      "Servers have queues as well. You just can’t see it. You see a page that will not load.",
+      "Nearly full is already slow. Leave some room.",
+    ],
+  },
+  {
     id: "006",
     title: "A map where meaning is distance",
     about: "You remember what a message was about, but not the words. How can a computer still find it?",

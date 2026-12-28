@@ -356,6 +356,7 @@ export interface Lesson {
         | 'retry'
         | 'match'
         | 'tower'
+        | 'shop'
       )
     | null;
   /**

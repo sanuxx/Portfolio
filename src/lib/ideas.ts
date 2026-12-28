@@ -4,6 +4,7 @@ import { clamp, ramp } from "./ease";
 import { guessAt, tower as standing, towers } from "./guesses";
 import { APRICOT, asks, crowd, dot, GREY, LAVENDER, lessonDrawings, LIME, line, mix, pipe, WHITE, write } from "./lessonVisuals";
 import { type Retries, retry as tryAgain, type Rule, SHOWN } from "./retries";
+import { busy, type Day, drawShop, faster, fewer, levels, minutes, shop as openShop, two } from "./shop";
 import type { Frame } from "./useCanvas";
 
 /** One idea that answers to the visitor. The page shows its words and buttons, and draws it many times a second. */
@@ -403,4 +404,45 @@ const tower = (): Play => {
   };
 };
 
-export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower };
+const shop = (): Play => {
+  const people = openShop();
+  let day: Day = levels[0], tried: Day[] = [], reach = 0, at = { busy: busy(day), wait: day.wait };
+  const go = (to: Day) => () => {
+    day = to;
+    if (!levels.includes(to)) tried = [...tried, to];
+    people.change(to);
+  };
+  const says = new Map([
+    [levels[0], "One person serves tea, busy half of the time. People wait 1 minute on average. Let more people in."],
+    [levels[1], "80% busy, and the wait is 4 minutes. Still fine?"],
+    [levels[2], "90% busy. Only a few more people, and the wait has more than doubled."],
+    [levels[3], "95% busy. Five points more, and the wait doubled again. What would you do?"],
+    [two, "The same people, and the queue is gone. Each counter is free half of the time, and that free time is what keeps the wait short."],
+    [faster, `Only 10% faster, and the wait falls from 19 minutes to about ${Math.round(faster.wait)}. Near the edge, a little room does a lot.`],
+    [fewer, `About one person in six gets no tea. For everyone else, the wait falls to ${minutes(fewer.wait)}.`],
+  ]);
+  const ways: [string, Day][] = [["Open a second counter", two], ["Serve 10% faster", faster], ["Let fewer people in", fewer]];
+  return {
+    get say() {
+      return says.get(day)!;
+    },
+    get buttons() {
+      const level = levels.indexOf(day);
+      if (level >= 0 && level < levels.length - 1) return [{ label: "Let more people in", press: go(levels[level + 1]) }];
+      return ways.filter(([, to]) => !tried.includes(to)).map(([label, to]) => ({ label, press: go(to) }));
+    },
+    get done() {
+      return tried.length > 0;
+    },
+    draw(f) {
+      const k = f.still ? 1 : Math.min(1, f.dt * 3.5), p = busy(day), far = Math.max(reach, levels.includes(day) ? p : 0);
+      reach = mix(reach, far, k);
+      at = { busy: mix(at.busy, p, k), wait: mix(at.wait, day.wait, k) };
+      // While more people come in, the point stays on the line.
+      if (levels.includes(day)) at = { busy: at.busy, wait: at.busy / (1 - at.busy) };
+      drawShop(f, people.tick(f), { day, reach: levels.includes(day) ? at.busy : reach, at });
+    },
+  };
+};
+
+export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower, shop };

@@ -4,6 +4,7 @@ import { clamp, ramp } from "./ease";
 import { tower as standing } from "./guesses";
 import { randomFrom } from "./random";
 import { BREAKS, PHONES, type Retries, retry as tryAgain, SHOWN, SLOT } from "./retries";
+import { preview } from "./shop";
 import type { Frame } from "./useCanvas";
 
 /** step is the current stage, 0 to 3, and s the seconds since it began. at is how deep, or which question, when the visitor decides. */
@@ -487,4 +488,7 @@ const match: Draw = ({ step, s, ...f }) => {
 /** Testing from the top, until the bottom gives way */
 const tower: Draw = ({ step, s, ...f }) => standing(f, { story: 0, held: [4, 3].slice(0, step), broken: step === 3, weeks: step, s });
 
-export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower };
+/** More people come in, and the queue grows faster than the crowd. */
+const shop: Draw = ({ step, s, ...f }) => preview(f, step, s);
+
+export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower, shop };
