@@ -14,6 +14,22 @@ export type Film = {
 /** The newest first */
 export const films: Film[] = [
   {
+    id: "006",
+    title: "A map where meaning is distance",
+    about: "You remember what a message was about, but not the words. How can a computer still find it?",
+    seconds: 60,
+    idea: "search-by-meaning",
+    words: [
+      "You remember what a message was about. But not the words.",
+      "So you search for “broken phone”. Nothing. The search looks for those exact words. But your friend wrote: “The screen cracked when I dropped it.”",
+      "An AI model can read it another way. It turns each message into numbers. For this model, 384 of them. Together, they work like a place on a map.",
+      "Messages about the same thing land close together. Nobody sorted them. The model learned this from how people write.",
+      "Now put your search on the same map. The nearest message is the one you wanted. And they don’t share a single word.",
+      "But be careful. “The bus is late.” “The bus is not late.” Opposite messages. Almost the same spot.",
+      "Near means about the same thing. It doesn’t mean true.",
+    ],
+  },
+  {
     id: "005",
     title: "Pull the bottom block first",
     about: "Six months of work falls down because of one wrong guess. How do you find it in a week?",
