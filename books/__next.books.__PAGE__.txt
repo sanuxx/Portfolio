@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/Portfolio/_next/static/chunks/1zel1kxihpl5p.js"
+3:"/Portfolio/_next/static/chunks/0ysjrz9hmingg.js"
+4:I[84911,["$2","$3"],"Header"]
+5:"/Portfolio/_next/static/chunks/0g6t6p91v5oi6.js"
+6:I[39756,["$5"],"default"]
+7:I[37457,["$5"],"default"]
+8:"/Portfolio/_next/static/chunks/2hkjr7xhmdmcc.js"
+9:I[93298,["$2","$3","$8"],"FieldLoader"]
+a:I[1460,["$2","$3","$8"],"LostSignal"]
+b:I[11275,["$2","$3"],"Cursor"]
+12:I[22016,["$2","$3"],""]
+13:I[97367,["$5"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$5"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$5"],"$19"]
+1b:I[27201,["$5"],"IconMark"]
+:HL["/Portfolio/_next/static/chunks/25i4l5-j5jgoo.css","style"]
+:HL["/Portfolio/books/the-whole-machine/cover.webp","image"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"main","className":"paper","children":[["$","section",null,{"className":"opening","children":[["$","h1",null,{"children":["My ",["$","em",null,{"children":"books."}]]}],["$","p",null,{"children":"Thoughts of mine, worked out together with my AI agents and turned into books you can read here."}]]}],["$","ul",null,{"className":"shelf","children":[[["$","li","the-whole-machine",{"id":"the-whole-machine","children":[["$","div",null,{"className":"volume","data-cover":"ink","aria-hidden":"true","children":[["$","div",null,{"className":"volume-pages"}],["$","div",null,{"className":"volume-cover","children":["$","img",null,{"src":"/Portfolio/books/the-whole-machine/cover.webp","alt":"","draggable":false}]}]]}],["$","div",null,{"className":"volume-text","children":[["$","h2",null,{"children":"The Whole Machine"}],["$","p",null,{"className":"volume-subtitle","children":"How modern IT is thought through, built, secured, tested and automated"}],["$","p",null,{"children":"Parcelwing, a fictional delivery company, goes from its first serious outage to its first AI agents. Each of the 23 chapters opens with a problem on somebody’s desk and explains the ideas that solve it, from critical thinking to agentic AI. No technical background is needed, and you can start at any chapter."}],["$","p",null,{"className":"volume-note","children":"Written with my AI agents"}],["$","$L12",null,{"className":"button button-solid","href":"/books/the-whole-machine","data-cursor":true,"children":["Read the book",["$","span",null,{"className":"sr-only","children":[": ","The Whole Machine"]}]," ",["$","span",null,{"aria-hidden":"true","children":"→"}]]}]]}]]}]],false]}],["$","$L12",null,{"href":"/learn","className":"onward","data-cursor":true,"children":[["$","span",null,{"className":"onward-text","children":"Rather see it than read it?"}],["$","span",null,{"className":"onward-title","children":["The learning"," ",["$","em",null,{"children":"center."}]," ",["$","i",null,{"aria-hidden":"true","children":"→"}]]}]]}]]}],null,["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$d"}}]]
+e:[["children",{"s":"books","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/25i4l5-j5jgoo.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/1zel1kxihpl5p.js","async":true}],["$","script","script-1",{"src":"/Portfolio/_next/static/chunks/0ysjrz9hmingg.js","async":true}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","className":"_2ckrPG_variable xPI_rG_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L4",null,{"name":"Sanuga Nimsath"}],["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","$L9",null,{}],["$","main",null,{"id":"main","className":"lost","children":[["$","h1",null,{"children":["Signal ",["$","em",null,{"children":"lost."}]]}],["$","p",null,{"children":"There is no page at this address. It may have moved, or never existed."}],["$","$La",null,{}]]}]],[]]}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#faf9f7"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Books, Sanuga Nimsath"}],["$","meta","1",{"name":"description","content":"Thoughts of mine, worked out together with my AI agents and turned into books you can read here."}],["$","link","2",{"rel":"canonical","href":"https://sanuxx.github.io/Portfolio/books/"}],["$","meta","3",{"property":"og:title","content":"Books, Sanuga Nimsath"}],["$","meta","4",{"property":"og:description","content":"Thoughts of mine, worked out together with my AI agents and turned into books you can read here."}],["$","meta","5",{"property":"og:site_name","content":"Sanuga Nimsath"}],["$","meta","6",{"property":"og:image","content":"https://sanuxx.github.io/Portfolio/Portfolio/opengraph-image.png?opengraph-image.3_9uy5kwtifnd.png"}],["$","meta","7",{"property":"og:image:type","content":"image/png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Portrait of the site owner surrounded by glass panels, with the words Ideas into intelligence"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Books, Sanuga Nimsath"}],["$","meta","14",{"name":"twitter:description","content":"Thoughts of mine, worked out together with my AI agents and turned into books you can read here."}],["$","meta","15",{"name":"twitter:image","content":"https://sanuxx.github.io/Portfolio/Portfolio/opengraph-image.png?opengraph-image.3_9uy5kwtifnd.png"}],["$","meta","16",{"name":"twitter:image:alt","content":"Portrait of the site owner surrounded by glass panels, with the words Ideas into intelligence"}],["$","meta","17",{"name":"twitter:image:type","content":"image/png"}],["$","meta","18",{"name":"twitter:image:width","content":"1200"}],["$","meta","19",{"name":"twitter:image:height","content":"630"}],["$","link","20",{"rel":"icon","href":"/Portfolio/icon.svg?icon.307eif01qb9bh.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$d"}},"u":"$@1d","b":"feyjBG-hYAycIiXuhSVUE"}
+15:null
+d:300
+1d:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1c:"$undefined"
+16:"$undefined"
