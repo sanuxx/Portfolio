@@ -21,6 +21,7 @@ export const lessonVisuals = [
   { value: "nextword", label: "Next word: likely is not the same as true" },
   { value: "retry", label: "Trying again: a crowd that comes back together" },
   { value: "match", label: "What to build: a question and the thing that answers it" },
+  { value: "tower", label: "Which guess first: a tower that can fall" },
 ] as const;
 export type LessonVisual = (typeof lessonVisuals)[number]["value"];
 

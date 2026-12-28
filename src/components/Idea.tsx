@@ -42,7 +42,7 @@ function Game({ make, onDone }: { make: () => Play; onDone: (done: boolean) => v
   }, [turn]);
   const tap = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    act(() => play.tap!((e.clientX - box.left) / box.width));
+    act(() => play.tap!((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height));
   };
   return (
     <>

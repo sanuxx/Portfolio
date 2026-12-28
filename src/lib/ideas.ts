@@ -1,6 +1,7 @@
 import type { LessonVisual } from "@/content/library";
 import { builds, match as matchUp, stories } from "./builds";
 import { clamp, ramp } from "./ease";
+import { guessAt, tower as standing, towers } from "./guesses";
 import { APRICOT, asks, crowd, dot, GREY, LAVENDER, lessonDrawings, LIME, line, mix, pipe, WHITE, write } from "./lessonVisuals";
 import { type Retries, retry as tryAgain, type Rule, SHOWN } from "./retries";
 import type { Frame } from "./useCanvas";
@@ -14,8 +15,8 @@ export type Play = {
   /** The point has been made, so the line to remember appears. */
   done: boolean;
   draw: (f: Frame & { font: string }) => void;
-  /** A touch on the picture, in shares of its width */
-  tap?: (x: number) => void;
+  /** A touch on the picture, in shares of its width and height */
+  tap?: (x: number, y: number) => void;
 };
 
 /** Seconds since the last press. A still picture shows how things end. */
@@ -355,4 +356,51 @@ const match = (): Play => {
   };
 };
 
-export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match };
+const tower = (): Play => {
+  const clock = stopwatch();
+  let story = 0, held: number[] = [], broken = false, weeks = 0, finished = false;
+  const start = (which: number) => () => {
+    story = which;
+    held = [];
+    broken = false;
+    weeks = 0;
+    clock.restart();
+  };
+  const test = (k: number) => {
+    if (broken || held.includes(k)) return;
+    weeks++;
+    broken = k === towers[story].wrong;
+    if (!broken) held = [...held, k];
+    else if (story === towers.length - 1) finished = true;
+    clock.restart();
+  };
+  return {
+    get say() {
+      const { ask, guesses, wrong, found } = towers[story];
+      if (broken) {
+        if (weeks === 1) return `Found in one week. ${found}`;
+        const lost = held.filter((k) => k > wrong).length;
+        return `“${guesses[wrong][0]}” was the wrong one. It took ${weeks} weeks to find out${lost ? `, and ${lost === 1 ? "one guess you had tested" : `${lost} guesses you had tested`} fell with it.` : "."}`;
+      }
+      if (!weeks) return ask;
+      return `“${guesses[held.at(-1)!][0]}” holds. ${held.at(-1)! > wrong ? "But does everything below it?" : "What stands on it could still be wrong."}`;
+    },
+    get buttons() {
+      if (!broken) return towers[story].guesses.map(([label], k) => ({ label, press: () => test(k), k })).filter(({ k }) => !held.includes(k)).reverse();
+      const again = weeks > 1 ? [{ label: "Try another order", press: start(story) }] : [];
+      return story < towers.length - 1 ? [{ label: "Next tower", press: start(story + 1) }, ...again] : again;
+    },
+    get done() {
+      return finished;
+    },
+    tap: (_, y) => {
+      const k = guessAt(y);
+      if (k >= 0 && k < towers[story].guesses.length) test(k);
+    },
+    draw(f) {
+      standing(f, { story, held, broken, weeks, s: clock.tick(f) });
+    },
+  };
+};
+
+export const plays: Record<LessonVisual, () => Play> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower };

@@ -345,7 +345,18 @@ export interface Lesson {
    * One that visitors can play with. Leave empty to use your own picture or video.
    */
   visual?:
-    | ('descent' | 'retrieval' | 'halving' | 'address' | 'bottleneck' | 'rootcause' | 'nextword' | 'retry' | 'match')
+    | (
+        | 'descent'
+        | 'retrieval'
+        | 'halving'
+        | 'address'
+        | 'bottleneck'
+        | 'rootcause'
+        | 'nextword'
+        | 'retry'
+        | 'match'
+        | 'tower'
+      )
     | null;
   /**
    * Optional. Shown instead of the built-in animation.

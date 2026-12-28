@@ -220,6 +220,16 @@ export const defaults = {
       takeaway: "Build the smallest thing that can answer your question.",
       tryIt: "Take an idea you have been carrying around. Write down the one thing you are least sure about. Then look for the smallest way to find out this week.",
       visible: true
+    },
+    {
+      title: "Which guess would you test first?",
+      slug: "which-guess-first",
+      group: "work",
+      summary: "Every idea stands on guesses. Test them one by one, and find the wrong one early.",
+      visual: "tower",
+      takeaway: "Start with the guess that holds up the most, and that you are least sure about.",
+      tryIt: "Write down five things that must be true for your idea to work. Put a star next to the one that would end it. Test that one this week.",
+      visible: true
     }
   ],
   areas: {

@@ -14,6 +14,22 @@ export type Film = {
 /** The newest first */
 export const films: Film[] = [
   {
+    id: "005",
+    title: "Pull the bottom block first",
+    about: "Six months of work falls down because of one wrong guess. How do you find it in a week?",
+    seconds: 58,
+    idea: "which-guess-first",
+    words: [
+      "Six months of work. One wrong guess at the bottom.",
+      "Every idea is a stack of guesses. Take an app for sharing leftover dinner. We like to test the guesses at the top. They are the fun ones.",
+      "So ask two things about each one. If it is wrong, what falls with it? And how sure are we, really?",
+      "The top one is a wild guess, but nothing stands on it. The bottom one holds up everything. And we only hope it is true.",
+      "So take it out, and test it alone. Cook some extra rice and curry. Knock on ten doors. If it breaks now, you lose a week. Not six months.",
+      "Then try a better guess, and test that. When it holds, build on it.",
+      "Start where being wrong would hurt most.",
+    ],
+  },
+  {
     id: "004",
     title: "Three questions, three builds",
     about: "Say you want a field to ask for water. What do you build first? That depends on what you don’t know.",

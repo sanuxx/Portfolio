@@ -1,6 +1,7 @@
 import type { LessonVisual } from "@/content/library";
 import { match as matchUp } from "./builds";
 import { clamp, ramp } from "./ease";
+import { tower as standing } from "./guesses";
 import { randomFrom } from "./random";
 import { BREAKS, PHONES, type Retries, retry as tryAgain, SHOWN, SLOT } from "./retries";
 import type { Frame } from "./useCanvas";
@@ -483,4 +484,7 @@ const match: Draw = ({ step, s, ...f }) => {
   matchUp(f, { story, before: Math.max(0, story - 1), build: step ? story : undefined, found: step, s });
 };
 
-export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match };
+/** Testing from the top, until the bottom gives way */
+const tower: Draw = ({ step, s, ...f }) => standing(f, { story: 0, held: [4, 3].slice(0, step), broken: step === 3, weeks: step, s });
+
+export const lessonDrawings: Record<LessonVisual, Draw> = { descent, retrieval, halving, address, bottleneck, rootcause, nextword, retry, match, tower };
